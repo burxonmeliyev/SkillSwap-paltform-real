@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kirish — SkillSwap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">SkillSwap</h1>
+        <nav class="main-nav">
+          <a href="index.html">Bosh sahifa</a>
+          <a href="browse.html">Ko'nikmalar</a>
+          <a href="lessons.html">Darslar</a>
+          <a href="how-it-works.html">Qanday ishlarni?</a>
+          <a href="post-skill.html" class="btn-cta">Ko'nikma qo'shish</a>
+          <a href="login.html" class="active">Kirish</a>
+          <a href="register.html">Ro'yxatdan o'tish</a>
+          <button class="theme-toggle" id="themeToggle" title="Tungi rejimni yoqish">🌙</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-header">
+      <h2>Kirish</h2>
+      <p>Kirish uchun hisob ma'lumotlarini kiritng.</p>
+    </section>
+
+    <section class="form-section">
+      <div class="container">
+        <form id="loginForm" class="skill-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="siz@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Parol</label>
+            <input type="password" id="login-password" required placeholder="********">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-large">Kirish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 SkillSwap. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Profile - SkillSwap</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Profile Page Styles */
+    .profile-container {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    /* Sidebar */
+    .profile-sidebar {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+      animation: fadeInLeft 0.8s ease 0.2s both;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .profile-avatar-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+      animation: scaleIn 0.6s ease;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-avatar-container:hover {
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .profile-avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-avatar-upload {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: #2563eb;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 3px solid white;
+      font-size: 1.2rem;
+    }
+
+    .profile-avatar-upload:hover {
+      transform: scale(1.1);
+      background: #1e40af;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .profile-avatar-upload input {
+      display: none;
+    }
+
+    .profile-name {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.5rem;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .profile-role {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
+    .profile-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .rating-stars {
+      color: #f59e0b;
+    }
+
+    .profile-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .profile-btn {
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .profile-btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .profile-btn-primary:hover {
+      background: #1e40af;
+      transform: translateY(-2px);
+    }
+
+    .profile-btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .profile-btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Main Content */
+    .profile-content {
+      animation: fadeInRight 0.8s ease 0.2s both;
+    }
+
+    .profile-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .profile-tab {
+      padding: 1rem 1.5rem;
+      background: none;
+      border: none;
+      color: #64748b;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+      position: relative;
+      bottom: -2px;
+    }
+
+    .profile-tab:hover {
+      color: #2563eb;
+    }
+
+    .profile-tab.active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+    }
+
+    .profile-tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .profile-tab-content.active {
+      display: block;
+    }
+
+    /* About Section */
+    .profile-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-save {
+      background: #2563eb;
+      color: white;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+      background: #1e40af;
+      transform: translateY(-2px);
+    }
+
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+      background: #cbd5e1;
+    }
+
+    /* Skills Section */
+    .skills-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-showcase-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .skill-showcase-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .skill-title {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .skill-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .skill-action-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .skill-action-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .skill-category {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-description {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Enrollments Section */
+    .enrollments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .enrollment-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      display: flex;
+      gap: 1.5rem;
+      align-items: start;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .enrollment-card:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .enrollment-icon {
+      font-size: 3rem;
+      flex-shrink: 0;
+    }
+
+    .enrollment-info {
+      flex: 1;
+    }
+
+    .enrollment-title {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .enrollment-instructor {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .enrollment-progress {
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .enrollment-status {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .enrollment-action {
+      margin-top: 1rem;
+    }
+
+    .enrollment-action .btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Settings Section */
+    .settings-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .settings-group {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .settings-group h3 {
+      margin-top: 0;
+      color: #1e293b;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 1rem;
+    }
+
+    .settings-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+
+    .settings-label {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .settings-description {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
+    .settings-control {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      background: #cbd5e1;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      padding: 0;
+    }
+
+    .toggle-switch.active {
+      background: #10b981;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-switch.active::after {
+      left: 24px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state-text {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .profile-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-tabs {
+        flex-wrap: wrap;
+      }
+
+      .profile-tab {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .enrollment-card {
+        flex-direction: column;
+      }
+
+      .settings-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">SkillSwap</h1>
+        <nav class="main-nav">
+          <a href="index.html">Bosh sahifa</a>
+          <a href="browse.html">Ko'nikmalar</a>
+          <a href="lessons.html">Darslar</a>
+          <a href="how-it-works.html">Qanday ishlarni?</a>
+          <a href="post-skill.html" class="btn-cta">Ko'nikma qo'shish</a>
+          <button class="theme-toggle" id="themeToggle" title="Tungi rejimni yoqish">🌙</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Profile Hero -->
+    <section class="browse-header" style="padding: 2rem 0;">
+      <div class="container">
+        <h2>Mening Profilim</h2>
+        <p>Sizning hisobingizni va ko'nikmalarni boshqarni</p>
+      </div>
+    </section>
+
+    <!-- Profile Content -->
+    <section style="padding: 3rem 0; background: #f8fafc;">
+      <div class="container">
+        <div class="profile-container">
+          <!-- Sidebar -->
+          <div class="profile-sidebar">
+            <div class="profile-header">
+              <div class="profile-avatar-container" id="profileAvatar" onclick="document.getElementById('avatarUpload').click()">
+                <span id="avatarEmoji">👤</span>
+                <div class="profile-avatar-upload">
+                  <input type="file" id="avatarUpload" accept="image/*">
+                  <span>📷</span>
+                </div>
+              </div>
+              <h2 class="profile-name" id="profileName">Jon Doe</h2>
+              <p class="profile-role" id="profileRole">Foydalanuvchi</p>
+              
+              <div class="profile-rating">
+                <span class="rating-stars">★★★★★</span>
+                <span id="ratingCount">(0)</span>
+              </div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="stat-item">
+                <span class="stat-number" id="skillsCount">0</span>
+                <span class="stat-label">Skills</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="enrollmentsCount">0</span>
+                <span class="stat-label">Courses</span>
+              </div>
+            </div>
+
+            <div class="profile-buttons">
+              <button class="profile-btn profile-btn-primary" onclick="switchTab('about')">Edit Profile</button>
+              <button class="profile-btn profile-btn-secondary" onclick="switchTab('settings')">Settings</button>
+              <button class="profile-btn profile-btn-secondary" id="logoutBtn" onclick="logout()">Logout</button>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="profile-content">
+            <div class="profile-tabs">
+              <button class="profile-tab active" onclick="switchTab('about', this)">Haqida</button>
+              <button class="profile-tab" onclick="switchTab('skills', this)">Mening Ko'nikmalarim</button>
+              <button class="profile-tab" onclick="switchTab('enrollments', this)">Mening Kurslarim</button>
+              <button class="profile-tab" onclick="switchTab('settings', this)">Sozlamalar</button>
+            </div>
+
+            <!-- About Tab -->
+            <div id="about-content" class="profile-tab-content active">
+              <div class="profile-form">
+                <h3>Profil Ma'lumotlari</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName">Ismi</label>
+                    <input type="text" id="firstName" placeholder="Jon" value="Jon">
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Familiyasi</label>
+                    <input type="text" id="lastName" placeholder="Doe" value="Doe">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Manzili</label>
+                  <input type="email" id="email" placeholder="jon@example.com" value="jon@example.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="bio">Bio</label>
+                  <textarea id="bio" placeholder="O'zingiz haqida ayt...">Bilimni o'rgib-o'rgatishga ishtiyoq bilan bayonnot.</textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="location">Manzili</label>
+                    <input type="text" id="location" placeholder="Shahar, Mamlakat">
+                  </div>
+                  <div class="form-group">
+                    <label for="website">Veb-sayt</label>
+                    <input type="url" id="website" placeholder="https://example.com">
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn-save" onclick="saveProfile()">O'zgarishlarni Saqlash</button>
+                  <button class="btn-cancel" onclick="resetProfile()">Bekor Qilish</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skills Tab -->
+            <div id="skills-content" class="profile-tab-content">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="margin: 0;">Mening Ko'nikmalarim</h3>
+                <a href="post-skill.html" class="btn btn-primary">+ Yangi Ko'nikma Qo'shish</a>
+              </div>
+              <div id="skillsList" class="skills-showcase">
+                <div class="empty-state">
+                  <div class="empty-state-icon">🎯</div>
+                  <p class="empty-state-text">Siz hali ko'nikma qo'shimadingiz.</p>
+                  <a href="post-skill.html" class="btn btn-primary">Birinchi Ko'nikmagizni Qo'shish</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enrollments Tab -->
+            <div id="enrollments-content" class="profile-tab-content">
+              <h3 style="margin-top: 0;">Mening Kurslarim</h3>
+              <div id="enrollmentsList" class="enrollments-list">
+                <div class="empty-state">
+                  <div class="empty-state-icon">📚</div>
+                  <p class="empty-state-text">Siz hali hech qaysi kursga ro'yxatdan o'tmadiginiz.</p>
+                  <a href="browse.html" class="btn btn-primary">Kurslarni Ko'rish</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-content" class="profile-tab-content">
+              <div class="settings-groups">
+                <div class="settings-group">
+                  <h3>Maxfiylik Sozlamalari</h3>
+                  
+                  <div class="settings-item">
+                    <div>
+                      <div class="settings-label">Jamoaviy Profil</div>
+                      <div class="settings-description">Boshqa foydalanuvchilarga profilingizni ko'rsatni</div>
+                    </div>
+                    <div class="settings-control">
+                      <button class="toggle-switch active" onclick="this.classList.toggle('active')"></button>
+                    </div>
+                  </div>
+
+                  <div class="settings-item">
+                    <div>
+                      <div class="settings-label">Email Koʻrsatish</div>
+                      <div class="settings-description">Profilingizda emailingizni koʻrsatni</div>
+                    </div>
+                    <div class="settings-control">
+                      <button class="toggle-switch" onclick="this.classList.toggle('active')"></button>
+                    </div>
+                  </div>
+
+                  <div class="settings-item">
+                    <div>
+                      <div class="settings-label">Bildirishnomalarni Qabul Qiling</div>
+                      <div class="settings-description">Yangi ro'yxatlanishlar haqida emailda yangilanish oling</div>
+                    </div>
+                    <div class="settings-control">
+                      <button class="toggle-switch active" onclick="this.classList.toggle('active')"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <h3>Akkaunt Sozlamalari</h3>
+                  
+                  <div class="settings-item">
+                    <div>
+                      <div class="settings-label">Parolni O'zgartirish</div>
+                      <div class="settings-description">Hisobingiz parolini yangilang</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="openChangePasswordModal()">O'zgartirish</button>
+                  </div>
+
+                  <div class="settings-item">
+                    <div>
+                      <div class="settings-label">Ikki-Faktorli Autentifikatsiya</div>
+                      <div class="settings-description">Xavfsizlikning qo'shimcha qatlamini qo'shni</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="enable2FA()">Yoqish</button>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <h3>Xavfli Zona</h3>
+                  
+                  <div class="settings-item">
+                    <div>
+                      <div class="settings-label">Akkauntni Oʻchirish</div>
+                      <div class="settings-description">Sizning akkauntingiz va barcha ma'lumotlarni butunlay oʻchirni</div>
+                    </div>
+                    <button class="btn btn-danger btn-small" onclick="deleteAccount()">Oʻchirish</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>SkillSwap</h4>
+          <ul>
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="browse.html">Ko'rish</a></li>
+            <li><a href="how-it-works.html">Qanday ishlaydi?</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Jamiyat</h4>
+          <ul>
+            <li><a href="#">A'zolar</a></li>
+            <li><a href="#">Qoidalar</a></li>
+            <li><a href="#">Xavfsizlik maslahalari</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Kompaniya</h4>
+          <ul>
+            <li><a href="#">Haqida</a></li>
+            <li><a href="#">Aloqa</a></li>
+            <li><a href="#">Maxfiylik</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SkillSwap. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Profile functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserProfile();
+      setupProfileUI();
+    });
+
+    // Load user profile data
+    function loadUserProfile() {
+      const session = JSON.parse(localStorage.getItem('ss_session') || 'null');
+      const users = JSON.parse(localStorage.getItem('ss_users') || '[]');
+      
+      if (session && session.email) {
+        const user = users.find(u => u.email === session.email);
+        if (user) {
+          document.getElementById('profileName').textContent = user.name || 'User';
+          document.getElementById('firstName').value = (user.name || '').split(' ')[0] || '';
+          document.getElementById('lastName').value = (user.name || '').split(' ').slice(1).join(' ') || '';
+          document.getElementById('email').value = user.email;
+        }
+      } else {
+        window.location.href = 'login.html';
+      }
+
+      // Load skills count
+      document.getElementById('skillsCount').textContent = '0';
+      document.getElementById('enrollmentsCount').textContent = '0';
+    }
+
+    // Setup profile UI
+    function setupProfileUI() {
+      // Avatar upload
+      const avatarUpload = document.getElementById('avatarUpload');
+      
+      avatarUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          // Validate file size (max 5MB)
+          if (file.size > 5 * 1024 * 1024) {
+            alert('Image size must be less than 5MB');
+            return;
+          }
+
+          // Validate file type
+          if (!file.type.startsWith('image/')) {
+            alert('Please select a valid image file');
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const base64Image = e.target.result;
+            
+            // Save to localStorage
+            const session = JSON.parse(localStorage.getItem('ss_session') || 'null');
+            if (session && session.email) {
+              const userImages = JSON.parse(localStorage.getItem('user_avatars') || '{}');
+              userImages[session.email] = base64Image;
+              localStorage.setItem('user_avatars', JSON.stringify(userImages));
+            }
+
+            // Update avatar display
+            updateAvatarDisplay(base64Image);
+            
+            // Show success message
+            showNotification('Profile image updated successfully!', 'success');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Load avatar from localStorage on page load
+      loadUserAvatar();
+    }
+
+    // Update avatar display
+    function updateAvatarDisplay(imageUrl) {
+      const avatarContainer = document.getElementById('profileAvatar');
+      const avatarEmoji = document.getElementById('avatarEmoji');
+      
+      // Remove existing image if any
+      const existingImg = avatarContainer.querySelector('img');
+      if (existingImg) {
+        existingImg.remove();
+      }
+      
+      // Create and insert new image
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+      avatarContainer.insertBefore(img, avatarEmoji.parentElement);
+      
+      // Hide emoji
+      avatarEmoji.style.display = 'none';
+    }
+
+    // Load user avatar
+    function loadUserAvatar() {
+      const session = JSON.parse(localStorage.getItem('ss_session') || 'null');
+      if (session && session.email) {
+        const userImages = JSON.parse(localStorage.getItem('user_avatars') || '{}');
+        if (userImages[session.email]) {
+          updateAvatarDisplay(userImages[session.email]);
+        }
+      }
+    }
+
+    // Show notification
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.textContent = message;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#10b981' : '#2563eb'};
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 1000;
+        animation: slideIn 0.3s ease;
+      `;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Switch tabs
+    function switchTab(tab, element) {
+      // Hide all tabs
+      document.querySelectorAll('.profile-tab-content').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Remove active class from all buttons
+      document.querySelectorAll('.profile-tab').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Show selected tab
+      document.getElementById(tab + '-content').classList.add('active');
+
+      // Add active class to clicked button
+      if (element) {
+        element.classList.add('active');
+      }
+    }
+
+    // Save profile
+    function saveProfile() {
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const email = document.getElementById('email').value;
+      const bio = document.getElementById('bio').value;
+
+      const session = JSON.parse(localStorage.getItem('ss_session') || 'null');
+      const users = JSON.parse(localStorage.getItem('ss_users') || '[]');
+
+      if (session && session.email) {
+        const userIndex = users.findIndex(u => u.email === session.email);
+        if (userIndex !== -1) {
+          users[userIndex].name = firstName + ' ' + lastName;
+          users[userIndex].bio = bio;
+          localStorage.setItem('ss_users', JSON.stringify(users));
+          
+          alert('Profile updated successfully!');
+          document.getElementById('profileName').textContent = firstName + ' ' + lastName;
+        }
+      }
+    }
+
+    // Reset profile
+    function resetProfile() {
+      loadUserProfile();
+    }
+
+    // Logout
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('ss_session');
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Other functions
+    function openChangePasswordModal() {
+      alert('Password change functionality would open a modal');
+    }
+
+    function enable2FA() {
+      alert('Two-factor authentication setup');
+    }
+
+    function deleteAccount() {
+      if (confirm('Are you sure? This action cannot be undone!')) {
+        const session = JSON.parse(localStorage.getItem('ss_session') || 'null');
+        const users = JSON.parse(localStorage.getItem('ss_users') || '[]');
+        
+        if (session && session.email) {
+          const filteredUsers = users.filter(u => u.email !== session.email);
+          localStorage.setItem('ss_users', JSON.stringify(filteredUsers));
+          localStorage.removeItem('ss_session');
+          
+          alert('Account deleted successfully');
+          window.location.href = 'index.html';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

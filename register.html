@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ro'yxatdan o'tish — SkillSwap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">SkillSwap</h1>
+        <nav class="main-nav">
+          <a href="index.html">Bosh sahifa</a>
+          <a href="browse.html">Ko'nikmalar</a>
+          <a href="lessons.html">Darslar</a>
+          <a href="how-it-works.html">Qanday ishlarni?</a>
+          <a href="post-skill.html" class="btn-cta">Ko'nikma qo'shish</a>
+          <a href="login.html">Kirish</a>
+          <a href="register.html" class="active">Ro'yxatdan o'tish</a>
+          <button class="theme-toggle" id="themeToggle" title="Tungi rejimni yoqish">🌙</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-header">
+      <h2>Akkaunt yaratni</h2>
+      <p>SkillSwap jamiyatiga qo'shilish uchun ro'yxatdan o'tni.</p>
+    </section>
+
+    <section class="form-section">
+      <div class="container">
+        <form id="registerForm" class="skill-form">
+          <div class="form-group">
+            <label for="reg-name">To'liq ism</label>
+            <input type="text" id="reg-name" required placeholder="Sizning ismingiz">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" required placeholder="siz@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Parol</label>
+            <input type="password" id="reg-password" required placeholder="Parolni yaratni">
+            <small>Kamida 6 ta belgisi bo'lishi kerak</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-large">Ro'yxatdan o'tish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 SkillSwap. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

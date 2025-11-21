@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkillSwap Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <h3>SkillSwap Admin</h3>
+      </div>
+      <nav class="admin-nav">
+        <a href="#" class="nav-item active" data-section="dashboard">
+          <span class="icon">📊</span>
+          <span>Bosh Sahifa</span>
+        </a>
+        <a href="#" class="nav-item" data-section="users">
+          <span class="icon">👥</span>
+          <span>Foydalanuvchilar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="skills">
+          <span class="icon">🎯</span>
+          <span>Ko'nikmalar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="lessons">
+          <span class="icon">📚</span>
+          <span>Darslar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="categories">
+          <span class="icon">📂</span>
+          <span>Kategoriyalar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="reports">
+          <span class="icon">📈</span>
+          <span>Hisobotlar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="settings">
+          <span class="icon">⚙️</span>
+          <span>Sozlamalar</span>
+        </a>
+      </nav>
+      <div class="admin-footer-nav">
+        <a href="index.html" class="nav-item">
+          <span class="icon">🏠</span>
+          <span>Saytni Ko'rish</span>
+        </a>
+        <a href="#" class="nav-item" id="logoutBtn">
+          <span class="icon">🚪</span>
+          <span>Chiqish</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <h1 id="pageTitle">Bosh Sahifa</h1>
+        </div>
+        <div class="header-right">
+          <div class="admin-user-info">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="Admin" class="admin-avatar">
+            <div class="admin-details">
+              <p class="admin-name" id="adminName">Administrator</p>
+              <p class="admin-role">Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="admin-content">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="admin-section active">
+          <div class="section-header">
+            <h2>Bosh Sahifa Tahlili</h2>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon users-icon">👥</div>
+              <div class="stat-info">
+                <h3>Jami Foydalanuvchilar</h3>
+                <p class="stat-number" id="totalUsers">0</p>
+                <span class="stat-change positive">+12% bu oy</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon skills-icon">🎯</div>
+              <div class="stat-info">
+                <h3>Aktiv Ko'nikmalar</h3>
+                <p class="stat-number" id="totalSkills">0</p>
+                <span class="stat-change positive">+8% bu oy</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon lessons-icon">📚</div>
+              <div class="stat-info">
+                <h3>Jami Darslar</h3>
+                <p class="stat-number" id="totalLessons">0</p>
+                <span class="stat-change positive">+15% bu oy</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon revenue-icon">💰</div>
+              <div class="stat-info">
+                <h3>Daromad</h3>
+                <p class="stat-number" id="totalRevenue">$0</p>
+                <span class="stat-change positive">+25% bu oy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <h3>So'nggi Foydalanuvchilar</h3>
+              <div id="recentUsersList" class="recent-list">
+                <p class="empty-state">Hali foydalanuvchi yo'q</p>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <h3>So'nggi Qo'shilgan Ko'nikmalar</h3>
+              <div id="recentSkillsList" class="recent-list">
+                <p class="empty-state">Hali ko'nikma qo'shilmagan</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users-section" class="admin-section">
+          <div class="section-header">
+            <h2>Foydalanuvchilarni Boshqarish</h2>
+            <button class="btn btn-primary" id="addUserBtn">+ Foydalanuvchi Qo'shish</button>
+          </div>
+
+          <div class="search-bar">
+            <input type="text" id="userSearch" placeholder="Foydalanuvchilarni qidirish...">
+            <button class="btn-search">🔍</button>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Ismi</th>
+                <th>Email</th>
+                <th>Ko'nikmalar</th>
+                <th>Qo'shildi</th>
+                <th>Holati</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="usersList">
+              <tr class="empty-row">
+                <td colspan="7">Foydalanuvchi topilmadi</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills-section" class="admin-section">
+          <div class="section-header">
+            <h2>Ko'nikmalarni Boshqarish</h2>
+            <button class="btn btn-primary" id="addSkillBtn">+ Ko'nikma Qo'shish</button>
+          </div>
+
+          <div class="search-bar">
+            <input type="text" id="skillSearch" placeholder="Ko'nikmalarni qidirish...">
+            <select id="categoryFilter">
+              <option value="">Barcha Kategoriyalar</option>
+              <option value="programming">Dasturlash</option>
+              <option value="design">Dizayn</option>
+              <option value="language">Tillar</option>
+              <option value="music">Musiqa</option>
+              <option value="business">Biznes</option>
+            </select>
+            <button class="btn-search">🔍</button>
+          </div>
+
+          <div class="skills-grid" id="skillsList">
+            <p class="empty-state">Ko'nikma topilmadi</p>
+          </div>
+        </section>
+
+        <!-- Lessons Section -->
+        <section id="lessons-section" class="admin-section">
+          <div class="section-header">
+            <h2>Darslarni Boshqarish</h2>
+            <button class="btn btn-primary" id="addLessonBtn">+ Dars Qo'shish</button>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Dars ID</th>
+                <th>Sarlavha</th>
+                <th>O'qituvchi</th>
+                <th>O'quvchilar</th>
+                <th>Holati</th>
+                <th>Yaratildi</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="lessonsList">
+              <tr class="empty-row">
+                <td colspan="7">Dars topilmadi</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories-section" class="admin-section">
+          <div class="section-header">
+            <h2>Kategoriyalarni Boshqarish</h2>
+            <button class="btn btn-primary" id="addCategoryBtn">+ Kategoriya Qo'shish</button>
+          </div>
+
+          <div class="categories-grid" id="categoriesList">
+            <p class="empty-state">Kategoriya topilmadi</p>
+          </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" class="admin-section">
+          <div class="section-header">
+            <h2>Hisobotlar & Analitika</h2>
+          </div>
+
+          <div class="reports-grid">
+            <div class="report-card">
+              <h3>Foydalanuvchi O'sishi</h3>
+              <div class="chart-placeholder">
+                <p>📈 Oylik O'sish Diagrammasi</p>
+              </div>
+            </div>
+            <div class="report-card">
+              <h3>Ko'nikmalar Taqsimoti</h3>
+              <div class="chart-placeholder">
+                <p>🥧 Kategoriya Taqsimoti</p>
+              </div>
+            </div>
+            <div class="report-card">
+              <h3>Daromad Tendentsiyasi</h3>
+              <div class="chart-placeholder">
+                <p>💹 Daromad Diagrammasi</p>
+              </div>
+            </div>
+            <div class="report-card">
+              <h3>Faoliyat Tahlili</h3>
+              <div class="chart-placeholder">
+                <p>📊 Faoliyat Metrikalari</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="admin-section">
+          <div class="section-header">
+            <h2>Sozlamalar</h2>
+          </div>
+
+          <div class="settings-form">
+            <div class="settings-group">
+              <h3>Umumiy Sozlamalar</h3>
+              <div class="form-group">
+                <label for="siteName">Sayt Nomi</label>
+                <input type="text" id="siteName" value="SkillSwap" placeholder="Sayt nomi">
+              </div>
+              <div class="form-group">
+                <label for="siteDescription">Tavsifi</label>
+                <textarea id="siteDescription" placeholder="Sayt tavsifi">Ko'nikma Almashini, Bir-Biri Bilan O'sni</textarea>
+              </div>
+              <button class="btn btn-primary">O'zgarishlarni Saqlash</button>
+            </div>
+
+            <div class="settings-group">
+              <h3>Email Sozlamalari</h3>
+              <div class="form-group">
+                <label for="emailFrom">Email Manzilingiz</label>
+                <input type="email" id="emailFrom" placeholder="admin@skillswap.com">
+              </div>
+              <div class="form-group">
+                <label for="emailHost">Email Host</label>
+                <input type="text" id="emailHost" placeholder="smtp.gmail.com">
+              </div>
+              <button class="btn btn-primary">O'zgarishlarni Saqlash</button>
+            </div>
+
+            <div class="settings-group">
+              <h3>Xavfsizlik Sozlamalari</h3>
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" id="twoFactorAuth" checked>
+                  Ikki-Faktorli Autentifikatsiyani Yoqish
+                </label>
+              </div>
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" id="enforceSSL" checked>
+                  SSL Majbur Qilish
+                </label>
+              </div>
+              <button class="btn btn-primary">O'zgarishlarni Saqlash</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <!-- User Modal -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="userModalTitle">Foydalanuvchi Qo'shish</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form class="modal-form" id="userForm">
+        <div class="form-group">
+          <label for="userName">Ismi</label>
+          <input type="text" id="userName" required>
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="userPassword">Parol</label>
+          <input type="password" id="userPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Rol</label>
+          <select id="userRole">
+            <option value="user">Foydalanuvchi</option>
+            <option value="instructor">O'qituvchi</option>
+            <option value="moderator">Moderator</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+          <button type="button" class="btn btn-secondary" id="closeUserModal">Bekor Qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Skill Modal -->
+  <div id="skillModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="skillModalTitle">Ko'nikma Qo'shish</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form class="modal-form" id="skillForm">
+        <div class="form-group">
+          <label for="skillTitle">Sarlavha</label>
+          <input type="text" id="skillTitle" required>
+        </div>
+        <div class="form-group">
+          <label for="skillCategory">Kategoriya</label>
+          <select id="skillCategory" required>
+            <option value="">Kategoriyani Tanlang</option>
+            <option value="programming">Dasturlash</option>
+            <option value="design">Dizayn</option>
+            <option value="language">Tillar</option>
+            <option value="music">Musiqa</option>
+            <option value="business">Biznes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="skillDescription">Tavsifi</label>
+          <textarea id="skillDescription" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+          <button type="button" class="btn btn-secondary" id="closeSkillModal">Bekor Qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

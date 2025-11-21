@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sizning Ko'nikmagiz — SkillSwap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">SkillSwap</h1>
+        <nav class="main-nav">
+          <a href="index.html">Bosh sahifa</a>
+          <a href="browse.html">Ko'nikmalar</a>
+          <a href="lessons.html">Darslar</a>
+          <a href="how-it-works.html">Qanday ishlarni?</a>
+          <a href="post-skill.html" class="btn-cta active">Ko'nikma qo'shish</a>
+          <button class="theme-toggle" id="themeToggle" title="Tungi rejimni yoqish">🌙</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-header">
+      <div class="container">
+        <h2>Sizning Ko'nikmangizni Baham Ko'ring</h2>
+        <p>Jamiyatga nima sohasida yaxshisiz ekanligingizni ayting</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="container">
+        <form class="skill-form">
+          <div class="form-group">
+            <label for="skill-title">Ko'nikma nomi *</label>
+            <input type="text" id="skill-title" placeholder="Masalan: React bilan veb-sayt yaratish" required>
+            <small>Aniq va batafsil bo'lishi kerak</small>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategoriya *</label>
+            <select id="category" required>
+              <option value="">Kategoriyani tanlang</option>
+              <option value="technology">Texnologiya & Dasturlash</option>
+              <option value="design">Dizayn & Ijod</option>
+              <option value="languages">Tillar</option>
+              <option value="music">Musiqa & Asboblar</option>
+              <option value="business">Biznes & Marketing</option>
+              <option value="fitness">Sog'lik & Fitnes</option>
+              <option value="other">Boshqa</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="level">Tajriba Darajasi *</label>
+              <select id="level" required>
+                <option value="">Darajani tanlang</option>
+                <option value="beginner">Boshlang'ich</option>
+                <option value="intermediate">O'rta</option>
+                <option value="advanced">Yuqori</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="duration">Dars Davomiyligi (minutlar) *</label>
+              <input type="number" id="duration" min="30" max="240" placeholder="60" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Tavsifi *</label>
+            <textarea id="description" rows="6" placeholder="Ko'nikmagizni tavsif eting, o'quvchilar nima o'rganadilar, o'qitish uslubingiz va boshqalar" required></textarea>
+            <small>Kamida 50 ta belgi</small>
+          </div>
+
+          <div class="form-group">
+            <label for="requirements">Talablar/Asosiy bilimlar</label>
+            <textarea id="requirements" rows="3" placeholder="O'quvchilar boshlanishidan oldin nima bilishlari kerak?" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="format">O'qitish Formati *</label>
+            <div class="radio-group">
+              <label><input type="radio" name="format" value="online"> Faqat Onlayn</label>
+              <label><input type="radio" name="format" value="offline"> Faqat Oflayn</label>
+              <label><input type="radio" name="format" value="hybrid"> Onlayn va Oflayn</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><input type="checkbox"> Shuningdek boshlang'ich o'quvchilarga o'rata oladigan ko'nikmalarni o'rgatish mumkin</label>
+            <label><input type="checkbox"> Mentorlik qilishga qiziqaman</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-large">Ko'nikmagizni Qo'shish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>SkillSwap</h4>
+          <ul>
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="browse.html">Ko'rish</a></li>
+            <li><a href="how-it-works.html">Qanday ishlaydi?</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Jamiyat</h4>
+          <ul>
+            <li><a href="#">A'zolar</a></li>
+            <li><a href="#">Qoidalar</a></li>
+            <li><a href="#">Xavfsizlik maslahalari</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Kompaniya</h4>
+          <ul>
+            <li><a href="#">Haqida</a></li>
+            <li><a href="#">Aloqa</a></li>
+            <li><a href="#">Maxfiylik</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SkillSwap. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

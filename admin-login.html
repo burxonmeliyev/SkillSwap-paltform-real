@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkillSwap Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      background: white;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 90%;
+      animation: scaleIn 0.6s ease;
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-header h1 {
+      margin: 0 0 0.5rem 0;
+      color: #2563eb;
+      font-size: 2rem;
+    }
+
+    .login-header p {
+      margin: 0;
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      color: #64748b;
+    }
+
+    .remember-me input {
+      margin-right: 0.5rem;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .demo-credentials {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 6px;
+    }
+
+    .demo-credentials p {
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .demo-credentials code {
+      background: white;
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .back-link a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .back-link a:hover {
+      color: #1e40af;
+    }
+
+    .error-message {
+      color: #ef4444;
+      background: #fef2f2;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <h1>SkillSwap</h1>
+      <p>Admin Panel Login</p>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="admin@skillswap.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Parol</label>
+        <input type="password" id="password" placeholder="Parolingizni kiriting" required>
+      </div>
+
+      <div class="remember-me">
+        <input type="checkbox" id="remember" checked>
+        <label for="remember" style="margin: 0; font-weight: normal;">Remember me</label>
+      </div>
+
+      <button type="submit" class="login-btn">Login to Admin Panel</button>
+    </form>
+
+    <div class="demo-credentials">
+      <p><strong>Demo credentials:</strong></p>
+      <p>Email: <code>admin@local.test</code></p>
+      <p>Parol: <code>adminpass</code></p>
+      <p style="margin-top:0.5rem; color:#334155;">(Backend bilan ishlash uchun demo hisob: `.env` ichidagi <code>ADMIN_EMAIL`/`ADMIN_PASSWORD</code> qiymatlari)</p>
+    </div>
+
+    <div class="back-link">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+
+    <script>
+    const API_BASE = 'http://localhost:4000/api';
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errorMessage = document.getElementById('errorMessage');
+
+      if (!email || !password) {
+        errorMessage.textContent = 'Iltimos, email va parol kiriting.';
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      try {
+        errorMessage.style.display = 'none';
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || 'Login failed');
+        }
+
+        // Save token and admin session
+        localStorage.setItem('token', data.token);
+        const adminSession = { authenticated: true, email: data.user.email, name: data.user.name };
+        localStorage.setItem('admin_session', JSON.stringify(adminSession));
+
+        alert('Kirishingiz muvaffaqiyatli! Admin panelga o\'tasiz...');
+        window.location.href = 'admin.html';
+      } catch (err) {
+        errorMessage.textContent = err.message || 'Login xatosi';
+        errorMessage.style.display = 'block';
+      }
+    });
+
+    // Check if already logged in
+    window.addEventListener('load', function() {
+      const adminSession = localStorage.getItem('admin_session');
+      const token = localStorage.getItem('token');
+      if (adminSession && JSON.parse(adminSession).authenticated && token) {
+        window.location.href = 'admin.html';
+      }
+    });
+  </script>
+</body>
+</html>
